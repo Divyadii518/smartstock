@@ -1,0 +1,10 @@
+{% extends "inventory/base.html" %}
+{% block content %}
+<h2>{{ action }} Product</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">{{ action }}</button>
+</form>
+<a href="{% url 'product_list' %}">Back to List</a>
+{% endblock %}

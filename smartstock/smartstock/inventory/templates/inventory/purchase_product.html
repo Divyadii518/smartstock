@@ -1,0 +1,118 @@
+{% extends 'inventory/base.html' %}
+
+{% block content %}
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #6dd5fa, #2193b0);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px;
+  }
+
+  .form-box {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 40px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  h2 {
+    text-align: center;
+    color: #2193b0;
+    margin-bottom: 25px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #444;
+  }
+
+  input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 16px;
+    font-family: inherit;
+    width: 100%;
+  }
+
+  button[type="submit"], .back-btn {
+    background-color: #2193b0;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+  }
+
+  button[type="submit"]:hover, .back-btn:hover {
+    background-color: #197fa0;
+  }
+
+  .messages {
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .messages.success {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  .messages.error {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+</style>
+
+<div class="form-wrapper">
+  <div class="form-box">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="messages {% if message.tags == 'error' %}error{% else %}success{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <h2>Purchase Product</h2>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <button type="submit">Purchase</button>
+    </form>
+
+    <a href="{% url 'dashboard' %}">
+      <button class="back-btn">← Back to Dashboard</button>
+    </a>
+  </div>
+</div>
+
+{% endblock %}

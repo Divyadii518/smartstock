@@ -1,0 +1,148 @@
+{% extends "inventory/base.html" %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(to right, #6dd5fa, #2193b0);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+    padding: 30px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #2193b0;
+    margin-bottom: 30px;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    background-color: #2193b0;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    margin-bottom: 15px;
+  }
+
+  .btn-primary:hover {
+    background-color: #197fa0;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    margin-top: 15px;
+  }
+
+  table th, table td {
+    border: 1px solid #ccc;
+    padding: 12px 10px;
+    text-align: center;
+  }
+
+  table th {
+    background-color: #2193b0;
+    color: white;
+  }
+
+  table tr:nth-child(even) {
+    background-color: #f4faff;
+  }
+
+  table tr:hover {
+    background-color: #e9f5fb;
+  }
+
+  .actions a {
+    color: #197fa0;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .actions a:hover {
+    text-decoration: underline;
+  }
+
+  .total-value {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .back-btn {
+    display: block;
+    width: fit-content;
+    margin: 30px auto 0;
+    background-color: #eee;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    color: #2193b0;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-decoration: none;
+  }
+
+  .back-btn:hover {
+    background-color: #ddd;
+  }
+</style>
+
+<div class="container">
+  <h2>📦 All Products</h2>
+  <a href="{% url 'add_product' %}" class="btn-primary">➕ Add New Product</a>
+
+  <div class="table-container">
+    <table>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price (₹)</th>
+        <th>Quantity</th>
+        <th>Total (₹)</th>
+        <th>Actions</th>
+      </tr>
+      {% for product in products %}
+      <tr>
+        <td>{{ product.name }}</td>
+        <td>{{ product.description }}</td>
+        <td>₹{{ product.price|floatformat:2 }}</td>
+        <td>{{ product.quantity }}</td>
+        <td>₹{{ product.total|floatformat:2 }}</td>
+        <td class="actions">
+          <a href="{% url 'product_edit' product.id %}">Edit</a> |
+          <a href="{% url 'product_delete' product.id %}">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="total-value">
+    📊 Total Inventory Value: ₹{{ total_value|floatformat:2 }}
+  </div>
+
+  <a href="{% url 'dashboard' %}" class="back-btn">⬅️ Back to Dashboard</a>
+</div>
+
+{% endblock %}
